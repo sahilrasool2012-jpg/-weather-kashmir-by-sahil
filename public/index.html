@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071426">
+<meta name="description" content="Weather Kashmir — live weather, forecasts, snowfall and air quality across Jammu and Kashmir.">
+<title>Weather Kashmir | Live Weather Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/node_modules/leaflet/dist/leaflet.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-icon">☁</span><div>WEATHER <b>KASHMIR</b><small>JAMMU & KASHMIR WEATHER NETWORK</small></div></div>
+  <button id="themeToggle" aria-label="Toggle theme">☀</button>
+</header>
+<main>
+  <section class="welcome">
+    <div><span class="eyebrow">LIVE WEATHER NETWORK</span><h1>Weather across<br><span>Paradise on Earth.</span></h1><p>Real-time conditions and forecasts for Jammu & Kashmir.</p></div>
+    <div class="live"><span></span> LIVE DASHBOARD</div>
+  </section>
+  <section class="searchbar">
+    <span>⌕</span><input id="citySearch" placeholder="Search a city or destination..." autocomplete="off"><button id="searchBtn">Search</button>
+  </section>
+  <section class="weather-card">
+    <div class="weather-head"><div><span class="eyebrow">CURRENT CONDITIONS</span><h2 id="cityName">Srinagar</h2><p id="updated">Getting latest weather...</p></div><div class="weather-icon" id="weatherIcon">🌤️</div></div>
+    <div class="temperature"><strong id="temperature">--°</strong><div><b id="condition">Loading...</b><p>Feels like <span id="feelsLike">--°</span></p></div></div>
+    <div class="weather-stats">
+      <div><span>💧 Humidity</span><b id="humidity">--%</b></div>
+      <div><span>💨 Wind</span><b id="wind">-- km/h</b></div>
+      <div><span>🌧 Rain</span><b id="rain">-- mm</b></div>
+      <div><span>🌡 Pressure</span><b id="pressure">-- hPa</b></div>
+    </div>
+  </section>
+  
+<section class="section" id="airQuality">
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow">LIVE AIR QUALITY</span>
+      <h2>Air quality across Kashmir</h2>
+    </div>
+  </div>
+  <div class="air-grid" id="airGrid">
+    <p>Loading live air-quality data...</p>
+  </div>
+</section>
+
+<section class="section"><div class="section-heading"><div><span class="eyebrow">YOUR REGION</span><h2>Explore locations</h2></div></div><div class="locations" id="locations"></div></section>
+  <section class="section"><div class="section-heading"><div><span class="eyebrow">LIVE REGIONAL MAP</span><h2>Explore the weather map</h2></div></div><div id="weatherMap" class="weather-map"></div></section>
+  <section class="section"><div class="section-heading"><div><span class="eyebrow">COMING UP</span><h2>Forecast & conditions</h2></div></div><div class="forecast-grid" id="forecastGrid"><p>Loading forecast...</p></div></section>
+</main>
+<footer>WEATHER KASHMIR <span>•</span> Powered by open weather data</footer>
+<script src="/node_modules/leaflet/dist/leaflet.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>
