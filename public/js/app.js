@@ -42,10 +42,37 @@ async function loadWeather(place){
     $("pressure").textContent=Math.round(w.surface_pressure)+" hPa";
     $("updated").textContent="Updated: "+new Date(w.time).toLocaleString();
     loadForecast(place);
+    loadHourly(place);
     loadAirQuality(place);
   }catch(error){
     $("updated").textContent="Unable to load weather. Check your internet connection.";
     $("condition").textContent="Data unavailable";
+    console.error(error);
+  }
+}
+
+
+async function loadHourly(place){
+  const grid=$("hourlyGrid");
+  if(!grid) return;
+  grid.innerHTML="<p>Loading hourly forecast...</p>";
+  try{
+    const url=`https://api.open-meteo.com/v1/forecast?latitude=${place.lat}&longitude=${place.lon}&hourly=temperature_2m,precipitation_probability,weather_code&timezone=auto&forecast_days=2`;
+    const response=await fetch(url);
+    if(!response.ok) throw new Error("Hourly forecast unavailable");
+    const data=await response.json();
+    const times=data.hourly.time;
+    const now=Date.now();
+    let start=times.findIndex(t=>new Date(t).getTime()>=now);
+    if(start<0) start=0;
+    grid.innerHTML=times.slice(start,start+24).map((time,j)=>{
+      const i=start+j;
+      const [condition,icon]=weatherInfo(data.hourly.weather_code[i]);
+      const hour=new Date(time).toLocaleTimeString("en",{hour:"numeric"});
+      return `<article class="hour-card"><b>${hour}</b><span>${icon}</span><strong>${Math.round(data.hourly.temperature_2m[i])}°</strong><small>${data.hourly.precipitation_probability[i] ?? 0}% rain</small></article>`;
+    }).join("");
+  }catch(error){
+    grid.innerHTML="<p>Hourly forecast is temporarily unavailable.</p>";
     console.error(error);
   }
 }
@@ -186,3 +213,19 @@ async function loadAirQuality(place){
     console.error("Air quality error:", error);
   }
 }
+
+// Automatic weather, forecast and air-quality updates
+setInterval(() => {
+  const currentPlace = places.find(p => p.name === $("cityName").textContent);
+  if (currentPlace) loadWeather(currentPlace);
+}, 10 * 60 * 1000);
+
+setInterval(() => {
+  const currentPlace = places.find(p => p.name === $("cityName").textContent);
+  if (currentPlace) loadForecast(currentPlace);
+}, 30 * 60 * 1000);
+
+setInterval(() => {
+  const currentPlace = places.find(p => p.name === $("cityName").textContent);
+  if (currentPlace) loadAirQuality(currentPlace);
+}, 30 * 60 * 1000);
