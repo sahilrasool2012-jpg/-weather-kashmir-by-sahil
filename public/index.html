@@ -22,6 +22,8 @@
 <link rel="stylesheet" href="/css/style.css">
 <link rel="stylesheet" href="/node_modules/leaflet/dist/leaflet.css">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#071426">
 </head>
 <body>
 <header class="topbar">
@@ -75,5 +77,6 @@
 <footer>WEATHER KASHMIR <span>•</span> Powered by open weather data</footer>
 <script src="/node_modules/leaflet/dist/leaflet.js"></script>
 <script src="/js/app.js"></script>
+<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("/sw.js").catch(console.error);}</script>
 </body>
 </html>
