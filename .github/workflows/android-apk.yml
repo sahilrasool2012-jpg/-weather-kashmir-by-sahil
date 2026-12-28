@@ -1,4 +1,4 @@
-name: Build Weather Kashmir APK
+name: Build Personal Weather Kashmir APK
 
 on:
   push:
@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   build:
@@ -15,19 +15,19 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Set up Java
+      - name: Setup Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Android SDK
+      - name: Setup Android SDK
         uses: android-actions/setup-android@v3
 
-      - name: Install Android SDK
+      - name: Install SDK
         run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
-      - name: Set up Gradle
+      - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
@@ -36,10 +36,9 @@ jobs:
         working-directory: android
         run: gradle assembleDebug
 
-      - name: Publish APK release
-        uses: softprops/action-gh-release@v2
+      - name: Save private build artifact
+        uses: actions/upload-artifact@v4
         with:
-          tag_name: weather-kashmir-build-${{ github.run_number }}
-          name: Weather Kashmir Android Build ${{ github.run_number }}
-          files: android/app/build/outputs/apk/debug/app-debug.apk
-          fail_on_unmatched_files: true
+          name: Weather-Kashmir-Personal-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 7
