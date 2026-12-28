@@ -44,6 +44,7 @@ async function loadWeather(place){
     loadForecast(place);
     loadHourly(place);
     loadAirQuality(place);
+    loadModelConsensus(place);
   }catch(error){
     $("updated").textContent="Unable to load weather. Check your internet connection.";
     $("condition").textContent="Data unavailable";
@@ -229,3 +230,122 @@ setInterval(() => {
   const currentPlace = places.find(p => p.name === $("cityName").textContent);
   if (currentPlace) loadAirQuality(currentPlace);
 }, 30 * 60 * 1000);
+
+
+// Three-model hourly consensus forecast
+async function loadModelConsensus(place){
+  const grid = $("consensusGrid");
+  const status = $("consensusStatus");
+  if (!grid || !status) return;
+
+  grid.innerHTML = "<p>Loading model forecasts...</p>";
+  status.textContent = "Fetching ECMWF, GFS and ICON forecasts...";
+
+  const models = [
+    {id:"ecmwf_ifs", name:"ECMWF IFS"},
+    {id:"gfs_seamless", name:"GFS"},
+    {id:"icon_seamless", name:"ICON"},
+    {id:"gem_global", name:"GEM"},
+    {id:"jma_seamless", name:"JMA"},
+    {id:"ukmo_seamless", name:"UKMO"},
+    {id:"meteofrance_seamless", name:"Meteo-France"},
+    {id:"cma_grapes_global", name:"CMA GRAPES"}
+  ];
+
+  const results = await Promise.allSettled(models.map(async model => {
+    const params = new URLSearchParams({
+      latitude: place.lat,
+      longitude: place.lon,
+      hourly: "temperature_2m,precipitation,wind_speed_10m",
+      forecast_days: "3",
+      timezone: "Asia/Kolkata",
+      models: model.id
+    });
+
+    const response = await fetch(
+      "https://api.open-meteo.com/v1/forecast?" + params
+    );
+    if (!response.ok) throw new Error(model.name + " unavailable");
+
+    const data = await response.json();
+    if (!data.hourly?.time?.length) throw new Error("Missing hourly data");
+
+    return {model, hourly:data.hourly};
+  }));
+
+  const available = results
+    .filter(result => result.status === "fulfilled")
+    .map(result => result.value);
+
+  const failed = results.length - available.length;
+
+  if (!available.length) {
+    status.textContent = "Weather model services are temporarily unavailable.";
+    grid.innerHTML = "<p>Consensus forecast could not load. Please try again later.</p>";
+    return;
+  }
+
+  const commonTimes = available[0].hourly.time.filter(time =>
+    available.every(item => item.hourly.time.includes(time))
+  );
+
+  const now = Date.now();
+  const start = commonTimes.findIndex(time =>
+    new Date(time + "+05:30").getTime() >= now
+  );
+
+  if (start < 0 || !commonTimes.length) {
+    status.textContent = "No matching future forecast hours are available.";
+    grid.innerHTML = "<p>Future consensus data is unavailable.</p>";
+    return;
+  }
+
+  const average = values => {
+    const valid = values.filter(value =>
+      typeof value === "number" && Number.isFinite(value)
+    );
+    return valid.length
+      ? valid.reduce((sum, value) => sum + value, 0) / valid.length
+      : null;
+  };
+
+  const hours = commonTimes.slice(start, start + 8);
+
+  const cards = hours.map(time => {
+    const entries = available.map(item => {
+      const i = item.hourly.time.indexOf(time);
+      return {
+        temp: item.hourly.temperature_2m[i],
+        rain: item.hourly.precipitation[i],
+        wind: item.hourly.wind_speed_10m[i]
+      };
+    });
+
+    const temp = average(entries.map(x => x.temp));
+    const rain = average(entries.map(x => x.rain));
+    const wind = average(entries.map(x => x.wind));
+
+    const label = new Date(time + "+05:30").toLocaleTimeString("en", {
+      hour:"numeric", minute:"2-digit",
+      timeZone:"Asia/Kolkata"
+    });
+
+    return `<article class="consensus-card">
+      <small>${label} UTC</small>
+      <strong>${temp === null ? "—" : temp.toFixed(1) + "°C"}</strong>
+      <span>Average temperature</span>
+      <div class="consensus-models">
+        🌧 Rain: ${rain === null ? "—" : rain.toFixed(1) + " mm"}<br>
+        💨 Wind: ${wind === null ? "—" : wind.toFixed(1) + " km/h"}
+      </div>
+    </article>`;
+  }).join("");
+
+  status.textContent =
+    `${available.length}/${models.length} model feeds contributing` +
+    (failed ? ` · ${failed} model(s) unavailable` : " · All models online") +
+    " · Hourly averages";
+
+  grid.innerHTML = cards ||
+    "<p>No matching forecast hours available.</p>";
+}
