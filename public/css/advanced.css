@@ -1,0 +1,14 @@
+.wk-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.wk-tile,.wk-chart{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:17px}
+.wk-tile span{display:block;font-size:12px;color:var(--muted)}
+.wk-tile b{display:block;font-size:21px;margin-top:6px}
+.wk-chart svg{display:block;width:100%;height:auto}
+.wk-chart polyline{fill:none;stroke:var(--accent);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.wk-chart circle{fill:var(--accent)}
+.wk-chart text{fill:currentColor;font-size:11px;text-anchor:middle}
+.wk-chart text.t{fill:var(--muted);font-size:9px}
+.wk-alert{margin-top:22px;padding:14px 18px;border-radius:16px;border:1px solid #ffb84d88;background:#ffb84d1f}
+.wk-alert p{margin:4px 0;font-size:14px}
+.wk-alert small{color:var(--muted);font-size:11px}
+.wk-locate{margin:-8px 0 22px;background:var(--panel);color:inherit;border:1px solid var(--line);padding:11px 16px}
+@media(max-width:650px){.wk-grid{grid-template-columns:repeat(2,1fr)}}

@@ -143,14 +143,13 @@ $("themeToggle").addEventListener("click",()=>{
 });
 
 renderLocations();
-loadWeather(places[0]);
 
 
 function initializeWeatherMap(){
   const mapElement = $("weatherMap");
   if (!mapElement || typeof L === "undefined") return;
 
-  const map = L.map("weatherMap").setView([34.05, 74.85], 8);
+  const map = window.wkMap = L.map("weatherMap").setView([34.05, 74.85], 8);
 
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 18,
@@ -331,7 +330,7 @@ async function loadModelConsensus(place){
     });
 
     return `<article class="consensus-card">
-      <small>${label} UTC</small>
+      <small>${label} IST</small>
       <strong>${temp === null ? "—" : temp.toFixed(1) + "°C"}</strong>
       <span>Average temperature</span>
       <div class="consensus-models">
