@@ -40,7 +40,7 @@
   <section class="searchbar">
     <span>⌕</span><input id="citySearch" placeholder="Search a city or destination..." autocomplete="off"><button id="searchBtn">Search</button>
   </section>
-  <section class="weather-card">
+  <section class="weather-card" data-nosnippet>
     <div class="weather-head"><div><span class="eyebrow">CURRENT CONDITIONS</span><h2 id="cityName">Srinagar</h2><p id="updated">Getting latest weather...</p></div><div class="weather-icon" id="weatherIcon">🌤️</div></div>
     <div class="temperature"><strong id="temperature">--°</strong><div><b id="condition">Loading...</b><p>Feels like <span id="feelsLike">--°</span></p></div></div>
     <div class="weather-stats">
@@ -75,6 +75,7 @@
     <div class="consensus-grid" id="consensusGrid"><p>Loading model consensus...</p></div>
   </section>
   <section class="section"><div class="section-heading"><div><span class="eyebrow">COMING UP</span><h2>Forecast & conditions</h2></div></div><div class="forecast-grid" id="forecastGrid"><p>Loading forecast...</p></div></section>
+<section class="section" id="about"><h2>About Weather Kashmir by Sahil</h2><p>Weather Kashmir shows current weather, hourly and 7-day forecasts, snowfall and air quality for Srinagar, Jammu, Gulmarg, Pahalgam, Sonamarg and Kupwara. Forecasts come from computer weather models. For official warnings, follow the India Meteorological Department (IMD).</p></section>
 </main>
 <footer>WEATHER KASHMIR <span>•</span> Powered by open weather data</footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
