@@ -14,7 +14,7 @@
     $("wkToday").innerHTML = "<p>Loading...</p>";
     $("wkChart").innerHTML = "<p>Loading...</p>";
     try {
-      const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${place.lat}&longitude=${place.lon}&hourly=temperature_2m&daily=sunrise,sunset,uv_index_max,snowfall_sum,precipitation_sum,temperature_2m_max,temperature_2m_min,wind_gusts_10m_max&timezone=auto&forecast_days=3`);
+      const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${place.lat}&longitude=${place.lon}&hourly=temperature_2m&daily=sunrise,sunset,uv_index_max,snowfall_sum,precipitation_sum,temperature_2m_max,temperature_2m_min,wind_gusts_10m_max&models=gfs_seamless&timezone=auto&forecast_days=3`);
       if (!res.ok) throw new Error("Unavailable");
       const data = await res.json();
       if (mine !== turn) return;

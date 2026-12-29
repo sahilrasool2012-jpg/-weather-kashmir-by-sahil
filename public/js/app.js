@@ -26,7 +26,7 @@ async function loadWeather(place){
   $("updated").textContent="Fetching live weather...";
   $("condition").textContent="Loading...";
   try{
-    const url=`https://api.open-meteo.com/v1/forecast?latitude=${place.lat}&longitude=${place.lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,wind_speed_10m,surface_pressure&timezone=auto`;
+    const url=`https://api.open-meteo.com/v1/forecast?latitude=${place.lat}&longitude=${place.lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,wind_speed_10m,surface_pressure&models=gfs_seamless&timezone=auto`;
     const response=await fetch(url);
     if(!response.ok) throw new Error("Weather service unavailable");
     const data=await response.json();
@@ -58,7 +58,7 @@ async function loadHourly(place){
   if(!grid) return;
   grid.innerHTML="<p>Loading hourly forecast...</p>";
   try{
-    const url=`https://api.open-meteo.com/v1/forecast?latitude=${place.lat}&longitude=${place.lon}&hourly=temperature_2m,precipitation_probability,weather_code&timezone=auto&forecast_days=2`;
+    const url=`https://api.open-meteo.com/v1/forecast?latitude=${place.lat}&longitude=${place.lon}&hourly=temperature_2m,precipitation_probability,weather_code&models=gfs_seamless&timezone=auto&forecast_days=2`;
     const response=await fetch(url);
     if(!response.ok) throw new Error("Hourly forecast unavailable");
     const data=await response.json();
@@ -82,7 +82,7 @@ async function loadForecast(place){
   const grid = $("forecastGrid");
   grid.innerHTML = "<p>Loading 7-day forecast...</p>";
   try {
-    const url = `https://api.open-meteo.com/v1/forecast?latitude=${place.lat}&longitude=${place.lon}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=auto&forecast_days=7`;
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${place.lat}&longitude=${place.lon}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum&models=gfs_seamless&timezone=auto&forecast_days=7`;
     const response = await fetch(url);
     if (!response.ok) throw new Error("Forecast unavailable");
     const data = await response.json();
