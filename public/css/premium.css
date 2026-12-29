@@ -1,0 +1,21 @@
+body{background:linear-gradient(180deg,var(--sky1,#123a5c),#071426 70%) fixed;padding-bottom:84px}
+body.light{background:linear-gradient(180deg,#cfeafd,#eef5fb 70%) fixed}
+body[data-sky=clear]{--sky1:#1b5f96}
+body[data-sky=cloud]{--sky1:#334c66}
+body[data-sky=rain]{--sky1:#1f3a52}
+body[data-sky=snow]{--sky1:#47688a}
+body[data-sky=night]{--sky1:#1b1f4b}
+h1 span{background:linear-gradient(90deg,#67e8f9,#a5b4fc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.weather-card,.location-card,.forecast-day,.hour-card,.air-card,.wk-tile,.wk-chart,.consensus-card,.searchbar,.weather-stats div{backdrop-filter:blur(16px);border-color:#ffffff26;box-shadow:0 14px 40px #0003,inset 0 1px 0 #ffffff1f}
+.location-card,.forecast-day,.hour-card,.wk-tile,.wk-chart,.consensus-card{background:linear-gradient(160deg,#ffffff17,#ffffff08)}
+body.light :is(.location-card,.forecast-day,.hour-card,.wk-tile,.wk-chart,.consensus-card){background:#ffffffcc;border-color:#10243b14}
+.weather-card{border-radius:30px}
+.temperature strong{font-weight:300}
+.weather-icon{animation:wkFloat 4s ease-in-out infinite}
+@keyframes wkFloat{50%{transform:translateY(-8px)}}
+.section{scroll-margin-top:90px}
+#wkSky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:999}
+.wk-nav{position:fixed;left:12px;right:12px;bottom:12px;max-width:520px;margin:auto;display:flex;justify-content:space-around;padding:8px;border-radius:22px;background:#0b1c31e6;border:1px solid #ffffff22;backdrop-filter:blur(18px);z-index:1200;box-shadow:0 10px 30px #0006}
+.wk-nav button{background:none;border:0;color:#dce9f5;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 8px}
+.wk-nav i{font-style:normal;font-size:20px}
+@media(prefers-reduced-motion:reduce){.weather-icon,main>section{animation:none}#wkSky{display:none}}
