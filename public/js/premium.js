@@ -49,7 +49,8 @@
   function share() {
     const text = `${document.getElementById("cityName").textContent}: ${document.getElementById("temperature").textContent}C, ${document.getElementById("condition").textContent}. Weather Kashmir`;
     const url = "https://weather-kashmir-by-sahil.vercel.app/";
-    if (navigator.share) navigator.share({text, url}).catch(() => {});
+    if (window.WKApp) WKApp.share(text + " " + url);
+    else if (navigator.share) navigator.share({text, url}).catch(() => {});
     else open("https://wa.me/?text=" + encodeURIComponent(text + " " + url));
   }
 })();

@@ -66,7 +66,7 @@
     return base(place);
   };
 
-  if (navigator.geolocation && !/; wv\)/.test(navigator.userAgent)) {
+  if (navigator.geolocation && (window.WKApp || !/; wv\)/.test(navigator.userAgent))) {
     const button = add('<button class="wk-locate" type="button">📍 Use my location</button>');
     document.querySelector(".searchbar").after(button);
     button.onclick = () => {
